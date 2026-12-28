@@ -1,0 +1,109 @@
+/* The existing shell also hosts the gallery, editor and prompts. Scope every
+   change to the two sheets so the shell returns to normal when replaced. */
+#dialog:has(.calling-card,.storybook){
+ width:min(96vw,880px);
+ --paper-ink:#513958;
+ --menu-icon:url(nocturne/profile.png);
+}
+#dialog:has(.storybook){
+ width:min(96vw,680px);
+ --menu-icon:url(nocturne/story.png)
+}
+#dialog:has(.calling-card,.storybook)::backdrop{
+ background:#39234b47;backdrop-filter:blur(1.5px)
+}
+#dialog:has(.calling-card,.storybook) header strong:before{
+ content:"";width:30px;height:26px;background:var(--menu-icon) center/contain no-repeat
+}
+article:has(.calling-card,.storybook){
+ padding:0;container-type:inline-size;
+ background-color:#f5edf9;color:var(--paper-ink);
+ background-image:linear-gradient(#d8bce338 50%,transparent 50%),linear-gradient(90deg,#d8bce338 50%,transparent 50%);
+ background-size:20px 20px;scrollbar-width:thin;scrollbar-color:#ad91c1 #f8effb
+}
+.calling-card,.storybook{
+ position:relative;isolation:isolate;margin:3.4% auto;width:92%;aspect-ratio:390/190;
+}
+:is(.calling-card,.storybook) img{
+ position:absolute;width:100%;height:auto;max-height:none;object-fit:contain;border:0;border-radius:0;pointer-events:none
+}
+:is(.calling-card,.storybook) :is(h2,p){
+ margin:0;overflow-wrap:anywhere;white-space:pre-wrap
+}
+.introduction,.manuscript{
+ position:absolute;overflow:auto;scrollbar-width:thin;scrollbar-color:#c6a4bb transparent;
+}
+.introduction:focus-visible,.manuscript:focus-visible{outline:1px dashed #9770af;outline-offset:3px}
+.calling-card:before,.keepsake:after{
+ content:"";position:absolute;inset:0;image-rendering:pixelated;pointer-events:none
+}
+.calling-card:before{
+ border-image:url(nocturne/paper.png) 36 fill / 8.49cqw;
+ filter:drop-shadow(2px 3px 0 #78569342)
+}
+.keepsake{
+ position:absolute;top:12%;left:7.4%;width:33.7%;aspect-ratio:132/144;
+ transform:rotate(-3deg);filter:drop-shadow(2px 3px #693b6436)
+}
+.keepsake img{
+ left:8%;top:7%;width:84%;height:74%;object-fit:cover;object-position:51% center
+}
+.keepsake:after{background:url(nocturne/locket.png) center/contain no-repeat}
+.calling-card .pearl-bow{width:20%;top:-7%;right:-2.5%;image-rendering:pixelated}
+.calling-card .post{width:14.6%;bottom:6%;left:2%;transform:rotate(10deg)}
+.calling-card .tea{width:15.2%;bottom:5%;right:6.8%}
+.introduction{inset:23% 9% 26% 46%;font:clamp(16px,2.21cqw,21px)/1.44 var(--pixel)}
+.introduction h2{
+ color:#634578;font:400 clamp(28px,5.45cqw,48px)/1.13 var(--pixel);letter-spacing:-.035em;
+ padding:0 0 .17em;border-bottom:2px dotted #d4acc0;
+}
+.introduction p{padding-top:.6em}
+/* One illustrated page in either orientation. Cap the trim on short screens. */
+.storybook{
+ --trim:min(1cqw,5.2px,.62dvh);
+ --inset:min(14cqw,76px);
+ --banner-edge:var(--inset);
+ --banner-height:min(30cqw,24dvh,188px);
+ --banner-top:calc(11 * var(--trim));
+ --head:calc(var(--banner-top) + var(--banner-height) + 16px);
+ --foot:calc(20 * var(--trim));
+ width:96%;aspect-ratio:auto;margin:1.6cqw auto;
+ padding:var(--head) var(--inset) var(--foot);
+ image-rendering:pixelated;filter:drop-shadow(1px 3px 0 #67466b45)
+}
+.storybook:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ border-image:url(nocturne/paper.png) 40 44 59 fill / calc(17.3 * var(--trim)) calc(19.03 * var(--trim)) calc(25.51 * var(--trim))
+}
+.frontispiece{
+ position:absolute;inset-inline:var(--banner-edge);top:var(--banner-top);height:var(--banner-height)
+}
+.storybook .bookmark{width:calc(11 * var(--trim));right:calc(var(--banner-edge) + 1.25 * var(--trim));top:.6cqw}
+.storybook .inkpot{
+ width:calc(11 * var(--trim));left:calc(var(--banner-edge) - 5 * var(--trim));
+ top:calc(var(--banner-top) + var(--banner-height) - 17 * var(--trim));image-rendering:auto
+}
+.manuscript{position:relative}
+.manuscript h2{
+ font-size:calc(clamp(21px,5.5cqw,28px) - 2px);font-weight:600;line-height:1.35;
+ text-align:center;color:#5b416a
+}
+.manuscript h2:after{
+ content:"";display:block;width:54%;max-width:168px;margin:.18em auto .42em;
+ aspect-ratio:130/22;background:url(nocturne/divider.png) center/contain no-repeat
+}
+@container (max-width:720px){
+ .introduction{position:relative;inset:auto;overflow:visible}
+ .calling-card{width:91%;aspect-ratio:auto;margin:5% auto;padding:62cqw 11cqw 18cqw;min-height:123cqw}
+ .calling-card:before{border-image-width:14.75cqw}
+ .calling-card .pearl-bow{width:33%;top:-4.8cqw;right:-3%}
+ .keepsake{width:49%;left:25%;top:11cqw}
+ .calling-card .post{left:17%;top:46cqw;width:21%}
+ .calling-card .tea{width:21%;bottom:4.6cqw;right:8%}
+ .introduction{text-align:center;font-size:clamp(16px,4.5cqw,22px);line-height:1.43}
+ .introduction h2{font-size:clamp(25px,7cqw,40px);padding:0 0 .16em}
+ .introduction p{padding-top:.4em}
+}
+@media (max-width:770px){
+ #dialog:has(.calling-card,.storybook){width:min(96vw,520px)}
+}

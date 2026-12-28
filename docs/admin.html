@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관리자 · RONTY HOUSE</title>
+<link rel="icon" href="nocturne/home.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="character.css">
+<link rel="stylesheet" href="house.css?v=8">
+<link rel="stylesheet" href="scenery.css">
+<link rel="stylesheet" href="publish.css?v=3">
+<script type="module" src="publish.js?v=6"></script>
+<link rel="stylesheet" href="night.css?v=2">
+</head>
+<body>
+<main class="win">
+ <header><strong><img alt="" src="nocturne/heart.png"> RONTY HOUSE / Admin</strong>
+ <button hidden class="bevel" id="logout">로그아웃</button></header>
+ <article>
+  <section id="login">
+   <img class="icon" src="nocturne/home.png" alt="">
+   <h2>홈페이지 관리</h2>
+   <p>저장하면 GitHub에 변경 기록이 남고 홈페이지에 공개됩니다.</p>
+   <details open>
+    <summary>처음 연결하는 방법</summary>
+    <ol>
+     <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=RONTY%20HOUSE&amp;target_name=roronty&amp;contents=write">GitHub에서 토큰 만들기 ↗</a></li>
+     <li>만료일을 정하고 <b>Only select repositories</b>에서 <b>roronty/RONTY</b> 하나만 선택하세요.</li>
+     <li><b>Contents → Read and write</b>를 확인하고 <b>Generate token</b>을 누르세요. 자동으로 추가되는 Metadata 읽기 권한은 그대로 두세요.</li>
+    </ol>
+   </details>
+   <form autocomplete="off">
+    <label>GitHub Fine-grained token
+     <input id="token" required type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" disabled>
+    </label>
+    <label class="remember"><input type="checkbox" id="remember">이 브라우저에서 로그인 유지</label>
+    <small>RONTY 저장소 하나만 선택해 새로 발급한 토큰을 사용하세요. 개인 기기에서만 선택하세요. 이 브라우저를 사용하는 사람도 저장소를 수정할 수 있습니다. 토큰은 GitHub API로만 전송합니다.</small>
+    <button type="button" id="forget" class="bevel" hidden>저장된 로그인 삭제</button>
+    <div class="row"><button class="bevel" disabled>관리자 연결</button><output role="status"></output></div>
+   </form>
+   <div class="links"><a href="./">홈페이지</a><a href="./?draft=1">토큰 없이 파일로 편집</a></div>
+  </section>
+  <section id="workspace" hidden>
+   <div class="links"><span>roronty / RONTY</span><a href="./" target="_blank" rel="noopener noreferrer">홈페이지 확인 ↗</a></div>
+   <div id="archive"></div>
+  </section>
+ </article>
+</main>
+</body>
+</html>

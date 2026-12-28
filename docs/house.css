@@ -1,0 +1,87 @@
+.ticker{overflow:hidden;white-space:nowrap}
+@font-face{font-family:Galmuri9;src:url(fonts/Galmuri9.woff2) format('woff2');font-display:swap}
+#song{width:max-content;font:400 8pt/1.45 Galmuri9,Pixel,Gowun,sans-serif}
+#song.scroll{padding-right:2em;animation:ticker var(--speed) linear infinite}
+@keyframes ticker{0%,8%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+.ticker:hover #song{animation-play-state:paused}
+.wave{gap:0;justify-content:space-between}
+.player .wave b{animation:none}
+.player.playing .wave b{animation:beat .65s infinite alternate ease-in-out}
+.player .hint{color:#745394;text-align:center;font-size:.92em}
+.player .buttons button:disabled{opacity:.5}
+article .posts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.editor .row select{flex:1;min-width:0}
+.editor .preview{margin:.6em 0}
+.editor .story-image{align-items:center;margin:.8em 0}
+/* The same inset trim frames the Story banner and the editor preview. */
+.frontispiece,.story-image span{
+ padding:4px;background:#fff5df;border:1px solid #896498;
+ box-shadow:inset 0 0 0 1px #ebc18d,inset 0 0 0 2px #fff9eb,inset 0 0 0 3px #a383ae,0 2px #dbc1b6;
+ border-radius:4px
+}
+.story-image span{width:min(100%,208px);aspect-ratio:2.65}
+.storybook .frontispiece img,.editor .story-image img.preview{
+ position:static;width:100%;height:100%;margin:0;border:0;border-radius:0;
+ object-fit:cover;object-position:50% 30%;image-rendering:auto
+}
+.editor .story-image input{max-width:100%}
+.editor #savebar{justify-content:flex-end;margin-bottom:0;border-top:1px solid #ddd0e5}
+@media(orientation:portrait),(max-width:900px){
+ article .posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .posts button{font-size:14px;padding:4px}
+ .posts img{margin-bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ #song.scroll{animation:none;padding:0}
+ .ticker{overflow:auto}
+}
+
+/* Keep the image and heading fixed; only the prompt text scrolls. */
+#dialog:has(.post-detail){max-height:min(600pt,var(--dialog-limit,92dvh))}
+article:has(.post-detail){
+ display:flex;flex-direction:column;gap:14px;overflow:hidden;
+ max-height:calc(min(600pt,var(--dialog-limit,92dvh)) - 45px);padding:clamp(12px,2.5vw,26px)
+}
+.post-heading,.post-actions{display:flex;align-items:center;gap:8px}
+.post-heading{flex:none;justify-content:space-between}
+.post-heading h2{margin:0;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.post-actions{flex:none}
+.post-actions button{font-size:14px;padding:.4em .7em;white-space:nowrap}
+.post-actions button:first-child{min-width:5.6em}
+.post-detail{display:grid;grid-template-columns:40% minmax(0,1fr);gap:18px;min-height:0;grid-template-rows:minmax(0,auto)}
+.post-detail img{object-fit:contain;max-height:min(48dvh,350pt);align-self:start}
+.post-paper{position:relative;min-height:0;display:flex;flex-direction:column;min-width:0}
+.post-paper .post-text{
+ font-size:9pt;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;
+ overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:14px 19px 14px 14px;
+ scrollbar-width:none
+}
+.post-text::-webkit-scrollbar{display:none}
+.post-paper .post-scroll{
+ position:absolute;top:21px;right:0;margin:0;padding:0;border:0;
+ width:19px;height:calc(100% - 42px);writing-mode:vertical-lr;
+ appearance:none;background:linear-gradient(#e5d7f6,#e5d7f6) center/4px 100% no-repeat;
+ cursor:pointer;touch-action:none
+}
+.post-scroll::-webkit-slider-thumb{appearance:none;width:6px;height:32px;background:#a28ac9;border-radius:4px}
+.post-scroll::-moz-range-thumb{width:6px;height:32px;background:#a28ac9;border:0;border-radius:4px}
+.post-paper button{
+ position:absolute;right:0;width:19px;height:19px;font:10px/1 sans-serif;
+ background:#ede2fb;border:1px solid #c3a9da;color:#61467d;border-radius:4px
+}
+.post-up{top:0}
+.post-down{bottom:0}
+.post-paper button:disabled{color:#beadd3}
+.post-paper button:enabled:hover{background:#d9c6ef}
+@media(max-width:600px){
+ .post-heading h2{font-size:17px}
+ .post-actions{gap:4px}
+ .post-actions button{font-size:12px;padding:.5em}
+ .post-detail{display:flex;flex-direction:column;gap:10px}
+ .post-detail img{max-height:25dvh;flex:none}
+}
+@media(max-height:450px){
+ .post-heading h2{font-size:16px}
+ .post-detail{display:grid;grid-template-columns:30% minmax(0,1fr)}
+ .post-detail img{max-height:35dvh}
+}

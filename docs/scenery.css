@@ -1,0 +1,143 @@
+/* Each child is a single replaceable cutout. One size constraint keeps it proportional. */
+:root{--grid:17px;--rule:rgb(248 142 213 / .20);--night:#09060d}
+@media(max-width:700px),(max-height:540px){:root{--grid:14px}}
+body:has(#house),.wall,#character .room,#dialog article,body:has(#login){
+ background-color:var(--night);
+ background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+ background-size:var(--grid) var(--grid);background-repeat:repeat
+}
+.wall{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;container-type:size}
+.wall img{
+ position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);
+ width:min(calc(var(--w)*1cqw),calc(var(--w)*2cqh));height:auto;
+ z-index:var(--z,1);transform:rotate(var(--r,0deg)) scaleX(var(--flip,1));
+ image-rendering:pixelated;display:var(--show,block)
+}
+.wall .moon{--x:74;--y:0;--w:16}
+.wall .castle{--x:73;--y:5;--w:26;--z:2}
+.wall .fog{--x:74;--y:20;--w:17;--z:3}
+.wall .vapor{--x:86;--y:17.5;--w:19;--z:4;--flip:-1}
+.wall .crest{--x:41;--y:-0.3;--w:17;--z:5}
+.wall .ghost{--x:66;--y:4;--w:5.5;--z:2;--r:9deg}
+.wall .bow{--x:68;--y:1;--w:4;--z:3;--r:14deg}
+.wall .leftvine{--x:7;--y:-5;--w:6;--z:2;--r:-6deg}
+.wall .left-vine{--x:9;--y:14;--w:5;--r:-6deg;--flip:-1}
+.wall .rosevine{--x:6;--y:69;--w:6;--r:22deg}
+.wall .bloom0{--x:9;--y:1;--w:4;--z:6;--r:20deg}
+.wall .bloom1{--x:12;--y:4;--w:3.6;--z:6;--r:-28deg}
+.wall .bloom2{--x:8;--y:8;--w:4;--z:6;--r:30deg}
+.wall .bloom3{--x:9.7;--y:18;--w:3;--z:6}
+.wall .bloom4{--x:7.6;--y:68;--w:3.6;--z:6;--r:8deg}
+.wall .bloom5{--x:6;--y:84;--w:5;--z:6}
+.wall .bloom6{--x:4;--y:92;--w:5.8;--z:6;--r:12deg}
+.wall .bloom7{--x:9;--y:91;--w:3.7;--z:6;--r:10deg}
+.wall .bloom8{--x:72;--y:92;--w:4.5;--z:6;--r:-17deg}
+.wall .bloom9{--x:75;--y:89;--w:3;--z:6;--r:3deg}
+.wall .link0{--x:11;--y:-4;--w:14}
+.wall .link1{--x:23;--y:-6;--w:14}
+.wall .link2{--x:33;--y:-4;--w:12}
+.wall .link3{--x:54;--y:-4;--w:12}
+.wall .link4{--x:88;--y:-6;--w:12}
+.wall .crucifix{--x:21;--y:5;--w:3;--z:2}
+.wall .crucifix2{--x:95;--y:3;--w:2.4;--z:2}
+.wall .tome0{--x:10;--y:96;--w:15;--z:3}
+.wall .tome1{--x:12;--y:91;--w:14;--z:3;--r:-3deg}
+.wall .tome2{--x:11;--y:86;--w:13;--z:3;--r:1deg}
+.wall .tome3{--x:81;--y:95;--w:17;--z:3;--r:3deg}
+.wall .tome4{--x:84;--y:90;--w:15;--z:3;--r:-4deg}
+.wall .tome5{--x:83;--y:85;--w:13;--z:3;--r:-3deg}
+.wall .tome6{--x:54;--y:96;--w:12;--z:3}
+.wall .tome7{--x:54;--y:92;--w:12;--z:3}
+.wall .vol0{--x:29;--y:91;--w:2.4;--z:3;--r:-12deg}
+.wall .vol1{--x:31;--y:90;--w:2.4;--z:3}
+.wall .vol2{--x:33.5;--y:91;--w:2.4;--z:3}
+.wall .vol3{--x:35.9;--y:93;--w:2.4;--z:3}
+.wall .vol4{--x:44;--y:92;--w:2.4;--z:3}
+.wall .vol5{--x:46;--y:92;--w:2.4;--z:3}
+.wall .vol6{--x:48;--y:91;--w:2.4;--z:3}
+.wall .vol7{--x:50.4;--y:91;--w:2.4;--z:3}
+.wall .vol8{--x:52;--y:91;--w:2.4;--z:3}
+.wall .sleep{--x:13.2;--y:76.8;--w:11.5;--z:4}
+.wall .bottle{--x:66;--y:92;--w:3.9;--z:4}
+.wall .pen{--x:67.5;--y:82;--w:4.4;--z:3;--r:3deg}
+.wall .note{--x:49;--y:90;--w:9;--z:5;--r:-7deg}
+.wall .china{--x:37.4;--y:87.8;--w:7.2;--z:4}
+.wall .tie{--x:56;--y:89.5;--w:3.5;--z:5;--r:13deg}
+.wall .star0{--x:0;--y:33;--w:2.23}
+.wall .star1{--x:21;--y:15;--w:0.7}
+.wall .star2{--x:60;--y:66;--w:0.68}
+.wall .star3{--x:43;--y:75;--w:1.68}
+.wall .star4{--x:88;--y:27;--w:1.8}
+.wall .star5{--x:41;--y:69;--w:1.37}
+.wall .star6{--x:2;--y:78;--w:1.29}
+.wall .star7{--x:39;--y:43;--w:1.23}
+.wall .star8{--x:1;--y:39;--w:2.03}
+.wall .star9{--x:77;--y:54;--w:1.03}
+.wall .star10{--x:78;--y:35;--w:0.96}
+.wall .star11{--x:76;--y:93;--w:0.7}
+.wall .star12{--x:72;--y:74;--w:0.97}
+.wall .star13{--x:18;--y:31;--w:0.87}
+.wall .star14{--x:82;--y:46;--w:1.37}
+.wall .star15{--x:62;--y:38;--w:2.0}
+.wall .star16{--x:47;--y:72;--w:2.04}
+.wall .star17{--x:20;--y:43;--w:0.88}
+.wall .star18{--x:69;--y:91;--w:1.27}
+.wall .star19{--x:51;--y:60;--w:0.65}
+.wall .star20{--x:69;--y:66;--w:0.76}
+.wall .star21{--x:2;--y:95;--w:1.68}
+.wall .star22{--x:14;--y:92;--w:1.72}
+.wall .star23{--x:28;--y:81;--w:1.5}
+.wall .star24{--x:43;--y:87;--w:1.7}
+.wall .star25{--x:17;--y:52;--w:0.82}
+.wall .star26{--x:35;--y:33;--w:0.84}
+.wall .star27{--x:51;--y:45;--w:2.2}
+.wall .star28{--x:62;--y:73;--w:1.17}
+.wall .star29{--x:7;--y:51;--w:2.16}
+.wall .star30{--x:59;--y:81;--w:1.06}
+.wall .star31{--x:48;--y:88;--w:1.03}
+.wall .star32{--x:91;--y:21;--w:0.92}
+.wall .star33{--x:92;--y:4;--w:1.67}
+.wall .star34{--x:43;--y:52;--w:1.43}
+.wall .star35{--x:17;--y:4;--w:0.7}
+.wall .star36{--x:87;--y:39;--w:0.77}
+.wall .star37{--x:36;--y:77;--w:1.03}
+.wall .star38{--x:97;--y:4;--w:0.93}
+.wall .star39{--x:92;--y:86;--w:1.63}
+.wall .star40{--x:12;--y:82;--w:1.43}
+.wall .star41{--x:65;--y:32;--w:1.83}
+.wall .star42{--x:51;--y:44;--w:1.14}
+.wall .star43{--x:32;--y:20;--w:1.48}
+.wall .star44{--x:87;--y:54;--w:1.5}
+.wall .star45{--x:63;--y:19;--w:1.19}
+.wall .star46{--x:58;--y:65;--w:2.2}
+.wall .star47{--x:30;--y:91;--w:2.15}
+.wall [class^=star]{animation:blink 4s steps(4) infinite}
+.wall [class^=star]:nth-child(3n){animation-delay:-2s}
+.wall [class^=star]:nth-child(4n){animation-delay:-1s}
+@keyframes blink{0%,100%{opacity:.42}50%{opacity:1}}
+@media(orientation:portrait),(max-width:460px){
+ .wall .moon{--x:70;--y:17;--w:27}
+ .wall .castle{--x:57;--y:19;--w:46}
+ .wall .fog{--x:73;--y:24;--w:33}
+ .wall .vapor{--x:42;--y:24;--w:32}
+ .wall .crest{--x:36;--w:28;--y:21}
+ .wall .ghost{--x:5;--y:21;--w:9}
+ .wall .bow{--x:9;--y:20;--w:7}
+ .wall [class^=link],.wall [class^=crucifix],.wall [class*=vine],.wall [class^=bloom]{opacity:.48}
+ .wall .leftvine,.wall .left-vine{--x:-1}
+ .wall .sleep{--x:7;--y:89;--w:24}
+ .wall .tome0{--x:2;--y:95;--w:33}
+ .wall .tome1,.wall .tome2,.wall .china,.wall .note,.wall .pen,.wall .bottle{--show:none}
+ .wall .rosevine{--x:0;--w:10}
+ .wall .bloom6{--x:0;--w:10}
+ .wall .bloom7{--x:29;--y:94;--w:10}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .wall .moon{--x:75;--w:13}
+ .wall .castle{--x:74;--y:2;--w:22}
+ .wall .fog,.wall .vapor{--y:15}
+ .wall .crest{--w:14}
+ .wall .sleep{--x:14;--w:10}
+ .wall .rosevine{--x:4}
+ .wall .pen{--x:64}
+}

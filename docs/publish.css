@@ -1,0 +1,27 @@
+body{min-height:100dvh;background-color:#fff9f6;background-image:linear-gradient(#dbc7e752 1px,transparent 1px),linear-gradient(90deg,#dbc7e752 1px,transparent 1px);background-size:18px 18px;padding:3dvh 0}
+main{margin:auto;width:min(870px,96vw)}
+main:has(#workspace[hidden]){width:min(590px,96vw)}
+header{height:38px}
+header .bevel{font-size:13px;padding:.35em .55em}
+article{max-height:calc(94dvh - 50px)}
+.icon{width:74px;border:none;margin:0 auto}
+h2,#login>p{text-align:center}
+#login>p{margin-top:0}
+details{background:#f5eafa;border:1px solid #d4bedf;border-radius:8px;padding:12px 16px;font-size:14px}
+summary{cursor:pointer;font-weight:700}
+ol{padding-left:1.2em;margin-bottom:0}
+li{margin-top:.45em}
+article a{display:inline;padding:0;color:#67468a}
+output{color:#75315c}
+small{display:block;color:#6a5776;line-height:1.6}
+.links,#savebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.links{padding:10px 0;font-size:14px}
+.editor #savebar{border-top:1px solid #d5bedc;justify-content:flex-start}
+.editor output{flex:1;min-width:130px;margin:0;font-size:14px}
+.tabs{margin-top:8px}
+.row select{width:180px}
+#logout{font-family:inherit}
+
+.remember{display:flex;align-items:center;gap:8px}
+.remember #remember{width:18px;height:18px;margin:0;accent-color:#755398}
+#forget{margin-top:10px}
