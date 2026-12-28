@@ -99,7 +99,7 @@ export function music(win,toast){
  function requestPlay(){
   if(!ready||win.hidden)return
   pending=true
-  if(player.isMuted?.())player.unMute()
+  if(volume>0&&player.isMuted?.())player.unMute()
   player.playVideo()
  }
  function pause(){
@@ -174,12 +174,13 @@ export function music(win,toast){
       if(player!==e.target)return
       ready=true
       player.setVolume(volume*100)
+      if(!volume)player.mute()
       controls(true)
       sync()
       tick()
       if(win.hidden)return pause()
       if(player.getPlayerState()===1){
-       if(player.isMuted?.())player.unMute()
+       if(volume>0&&player.isMuted?.())player.unMute()
        state(true)
       }else requestPlay()
      },
@@ -209,6 +210,13 @@ export function music(win,toast){
  }
  return {setTracks,pause,
   get volume(){return volume},
-  set volume(value){volume=value;if(ready)player.setVolume(value*100)}
+  set volume(value){
+   const muted=volume===0
+   volume=value
+   if(!ready)return
+   player.setVolume(value*100)
+   if(!value)player.mute()
+   else if(muted)player.unMute()
+  }
  }
 }

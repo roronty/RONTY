@@ -306,3 +306,11 @@ nav .shortcut span{--inset:-2px -5px;--overhang:10px;--rim:8px;--gem:10px 12px}
  nav .shortcut span{--rim:6px;--inset:-2px -3px;--overhang:7px;--gem:8px 10px}
  .post-actions button,.posts button,.album .print{--rim:8px;--gem:9px 11px;--overhang:5px}
 }
+
+#popover[data-mode=volume]{width:310px;padding:9px 12px}
+.channel{display:grid;grid-template-columns:50px 30px minmax(0,1fr) 39px;align-items:center;gap:6px;font:16px var(--pixel)}
+.channel+.channel{margin-top:6px;padding-top:6px;border-top:1px dotted var(--line)}
+.channel output{text-align:right;font-size:14px}
+#popover .channel button{padding:5px;justify-content:center;--rim:7px;--gem:6px 8px;--overhang:2px}
+.channel button[aria-pressed=true]{color:#ff72b8}
+.channel input[type=range]{min-width:0;height:28px;margin:0}

@@ -11,6 +11,7 @@ url='http://127.0.0.1:%d/'%http.server_port
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  server.CONTENT=Path(tmp)/'archive.json'
  initial=json.loads((server.PUBLIC/'content.json').read_text())
+ initial['posts']=initial['posts'][:3]
  initial['tracks']=['01234567899']
  initial['stories']=[{'world':'','title':'긴 이야기','text':'임시 본문입니다.\n'*40}]
  server.CONTENT.write_text(json.dumps(initial))
@@ -50,7 +51,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   assert not p.evaluate('document.documentElement.scrollWidth > innerWidth'), name
  p.wait_for_selector('.player.playing')
  assert p.evaluate('mock.plays===1&&mock.volume===25&&mock.autoplay===1')
- click('#sound');assert p.input_value('#popover input')=='25';click('#sound')
+ click('#sound');assert p.input_value('#volume-Music')=='25';click('#sound')
  assert p.locator('.wave b').count()==16
  assert p.locator('#cover').get_attribute('src')=='nocturne/sky.png'
  assert p.inner_text('.times span:last-child')=='03:00'
@@ -138,8 +139,18 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  btn('Favorite')
  assert p.evaluate("localStorage.getItem('ronty-night:heart:'+mock.video)==='1' && !localStorage.getItem('heart:'+mock.video)")
  click('#sound')
- p.locator('#popover input').press('ArrowRight')
+ p.locator('#volume-Music').press('ArrowRight')
  assert p.evaluate("mock.volume===26")
+ click('[aria-label="Mute Music"]')
+ assert p.evaluate('mock.muted&&mock.volume===0')
+ p.locator('#volume-Effect').press('ArrowRight')
+ assert p.input_value('#volume-Effect')=='26' and p.evaluate('mock.volume===0')
+ click('[aria-label="Mute Music"]')
+ click('[aria-label="Mute Effect"]')
+ assert p.input_value('#volume-Effect')=='0' and p.evaluate('!mock.muted&&mock.volume===26')
+ click('#sound');click('#sound')
+ click('[aria-label="Mute Effect"]')
+ assert p.input_value('#volume-Effect')=='26'
  click('#sound')
  assert p.locator('#cover').get_attribute('src')=='nocturne/sky.png'
  p.add_init_script('window.blockFirst=true')
@@ -238,6 +249,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  api='https://api.github.com/repos/roronty/RONTY/contents/docs/content.json'
  store={'data':json.loads((server.PUBLIC/'content.json').read_text()),'sha':'a'*40,'writes':0}
  store['data']['stories']=initial['stories']
+ # Keep simulated GitHub transfers small when the archive has large embedded images.
+ for group in ('people','gallery','posts'):
+  for item in store['data'][group]:
+   if item.get('pic','').startswith('data:'):item['pic']='g2'
  writes=[]
  def github(r):
   req=r.request
