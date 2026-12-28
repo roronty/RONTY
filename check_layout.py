@@ -29,6 +29,17 @@ with sync_playwright() as pw:
  p.goto(url)
  p.wait_for_selector('.w0')
  p.evaluate('document.fonts.ready')
+ def check_neon(selector):
+  item=p.locator(selector).first
+  item.scroll_into_view_if_needed()
+  box=item.bounding_box()
+  item.hover()
+  assert box==item.bounding_box(),selector
+  assert item.evaluate("""e=>{
+   const target=e.matches('.shortcut') ? e.querySelector('span') : e
+   const lit=['::before','::after'].some(side=>getComputedStyle(target,side).borderImageSource.includes('neon.svg'))
+   return lit===!e.disabled
+  }"""),selector
  for x,y in sizes:
   p.set_viewport_size(dict(width=x,height=y))
   pitch=14 if x<=700 or y<=540 else 17
@@ -47,6 +58,12 @@ with sync_playwright() as pw:
     return e.contains(document.elementFromPoint(a.x+a.width/2,a.y+a.height/2))
    }) && getComputedStyle(q('.wall')).pointerEvents==='none'
   }""",pitch),(x,y)
+  check_neon('nav [title=Characters]')
+  assert p.locator('nav [title=Characters] span').evaluate("""e=>{
+   const bounds=e.closest('#desktop').getBoundingClientRect(),r=e.getBoundingClientRect()
+   const gap=-parseFloat(getComputedStyle(e,'::after').left)
+   return r.left-gap>=bounds.left && r.right+gap<=bounds.right
+  }"""),(x,y)
   p.click('nav [title=Characters]')
   assert p.locator('#roster .mini').count()==10
   assert p.locator('#character .room').evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(x,y)
@@ -82,6 +99,8 @@ with sync_playwright() as pw:
  p.mouse.up()
  assert p.locator('.w0 header').bounding_box()['x']>h['x']+28
  p.click('nav [title=Characters]')
+ for selector in ['.mini','.pager button:disabled','.pager button:enabled','.prompt-row .clip','.copy-bar button']:
+  check_neon(selector)
  p.locator('#roster button').first.click()
  p.locator('.prompt-row .clip').first.click()
  assert p.evaluate('window.copied')=='hair'
@@ -90,14 +109,19 @@ with sync_playwright() as pw:
  p.click('#character .ctrl')
  p.click('nav [title=Gallery]')
  assert p.locator('.album button').count()==6
+ check_neon('.album .print')
+ check_neon('.turns .forward')
  p.click('.turns .forward')
  assert p.locator('.album button').count()==1
  p.click('.album button')
+ check_neon('.turns .return')
  p.click('.turns .return')
  assert p.locator('.album button').count()==1
  p.click('dialog .ctrl')
  p.click('nav [title=Prompts]')
+ check_neon('.posts button')
  p.locator('.posts button').first.click()
+ check_neon('.post-actions button:last-child')
  p.locator('.post-actions button').first.click()
  assert p.evaluate('window.copied')==data['posts'][0]['prompt']
  p.click('dialog .ctrl')
@@ -112,6 +136,13 @@ with sync_playwright() as pw:
  chapter.focus()
  assert chapter.evaluate(frame)
  p.click('dialog .ctrl')
+ check_neon('#start')
+ p.click('#start')
+ check_neon('#popover button')
+ p.click('#popover button[title=Admin]')
+ p.wait_for_selector('#token:enabled')
+ check_neon('form .row button')
+ print('Neon controls, disabled states and geometry OK')
  assert not errors,errors
  print('PC frame, independent layers, drag, character copy, gallery paging/return and prompt copy OK')
  b.close()

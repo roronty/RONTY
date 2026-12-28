@@ -279,6 +279,9 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  assert not static.input_value('#token')
  assert static.evaluate('localStorage.length+sessionStorage.length')==0
  static.fill('[name=title]','별이 빛나는 밤')
+ for control in ['.tabs button:nth-child(5)', '.save', '#logout']:
+  static.hover(control)
+  assert static.locator(control).evaluate("e=>getComputedStyle(e,'::before').borderImageSource.includes('neon.svg')"),control
  static.click('.tabs button:nth-child(5)')
  static.set_input_files('.story-image input',str(server.PUBLIC/'art/g2.webp'))
  static.click('.save')

@@ -2,7 +2,7 @@
  --ink:#fff0fb;--edge:#c5589e;--paper:#1b0c20;--lav:#ed86c0;
  --blush:#ffb9dc;--hot:#ff398f;--line:#914678;--panel:#260f26;
  --glaze:linear-gradient(110deg,#79205e,#be307e 45%,#ed559b 65%,#ff8dc4 68%,#ef59a4 73%,#a62370);
- --key:#311029;--key-text:#ffe1f2;--key-hot:#911653;
+ --key:#311029;--key-text:#ffe1f2;
  --shade:0 0 0 1px #100816,3px 4px #070511a8,0 4px 16px #13071670;
  color-scheme:dark
 }
@@ -27,9 +27,6 @@
  border-radius:0;box-shadow:none;text-shadow:none;
  clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px),0 4px,2px 4px,2px 2px,4px 2px)
 }
-.bevel:not(:disabled):hover,.pager button:enabled:hover,#start:hover,#start[aria-expanded=true]{background:var(--key-hot);color:white}
-.bevel:focus-visible,.pager button:focus-visible{outline:1px dashed white;outline-offset:-4px}
-.bevel:not(:disabled):active,.pager button:enabled:active{background:#ffabd6;color:#250820}
 .ctrl{
  color:transparent;background:#ffc3e3 url(nocturne/close.svg) center/11px 11px no-repeat;
  border:1px solid #320720;box-shadow:none;text-shadow:none;border-radius:0
@@ -40,7 +37,6 @@
 .photo:hover img{filter:brightness(1.1)}
 nav{z-index:2}
 nav .shortcut span{background:#0e0612cd;color:#fff1fb;border:0;border-radius:1px;box-shadow:none;font-weight:500;min-width:0;padding:.1em .28em;text-shadow:1px 1px #341326}
-nav .shortcut:hover span,nav .shortcut:focus-visible span{background:#ab226f}
 nav .shortcut:hover img{transform:translateY(-2px);filter:drop-shadow(0 0 5px #ff65af)}
 #clock{background:url(nocturne/clock.png) center/100% 100% no-repeat;color:#ffcae7;aspect-ratio:144/78;text-shadow:1px 1px #d53796;pointer-events:none;gap:3%}
 #clock img{position:absolute;left:50%;transform:translateX(-50%);width:20%;top:-12%}
@@ -71,10 +67,9 @@ footer{border-top:2px solid #f686c2}
 #start{background:#370c31;color:#fff4fd;border:0;border-right:1px solid #f5a1d0;text-shadow:none}
 #start img{height:1em}
 #popover,#toast,#tasks button{background:#260d24;color:#ffe2f8}
-#popover button:hover{background:#932764}
 #popover{z-index:100000}
 @media(orientation:landscape) and (min-width:461px){
- nav{left:.65%;top:2%;width:10%;height:94%;grid-template-columns:1fr;grid-template-rows:repeat(6,minmax(0,1fr));gap:0}
+ nav{left:max(1.2%,14px);top:2%;width:10%;height:94%;grid-template-columns:1fr;grid-template-rows:repeat(6,minmax(0,1fr));gap:0}
  nav .shortcut{min-height:0;min-width:0;justify-content:center;gap:1px}
  nav .shortcut span{font-size:clamp(11px,min(1.58cqw,2.7cqh),19px)}
  nav .shortcut img,nav .shortcut:first-child img{height:min(9.5cqh,6.4cqw);width:95%;object-position:center}
@@ -127,8 +122,8 @@ footer{border-top:2px solid #f686c2}
 #roster,.prompt-row,.story-index,.post-text{
  background:#210e20;border-color:#cc659d;box-shadow:inset 0 0 0 2px #170914,inset 0 0 0 3px #75345a,0 2px 2px #040208aa;color:var(--ink)
 }
-.mini{background:#3b1c39;border-color:#b76693;border-radius:2px;box-shadow:none}
-.mini[aria-pressed=true],.mini:hover{background:var(--hot);border-color:#ffe5fa;outline:1px solid #ff7fae}
+.mini{overflow:visible;background:#3b1c39;border-color:#b76693;border-radius:2px;box-shadow:none}
+.mini[aria-pressed=true]{background:var(--hot);border-color:#ffe5fa;outline:1px solid #ff7fae}
 .mini[aria-pressed=true]:after{color:var(--hot);text-shadow:1px 1px white}
 .pager{color:#fac5ea}
 .portrait{margin:1.6% 0 3%}
@@ -203,9 +198,8 @@ footer{border-top:2px solid #f686c2}
 .calling-card .pearl-bow{width:15%;top:-4%;right:-1%}
 .introduction h2,.manuscript h2,.index-cover h2,.chapters h3,.turns output,.chapter span{color:var(--blush)}
 .introduction h2,.chapters h3,.chapter{border-color:var(--line)}
-.introduction,.chapters,.chapter,.turns,.album .print,.album .print:hover{color:#ffeafa}
+.introduction,.chapters,.chapter,.turns,.album .print{color:#ffeafa}
 .index-cover{background:linear-gradient(145deg,#4d1339,#260e26);box-shadow:inset 0 0 0 4px #200918,inset 0 0 0 5px #fc99bb;border-color:#98436d}
-.album .print:hover,.posts button:hover{background:#641844}
 .turns{background:#290f28;border-color:var(--edge)}
 .chapter i{border-color:#ef8aba}
 .storybook .bottle{width:calc(9 * var(--trim));left:calc(var(--banner-edge) - 6 * var(--trim));top:calc(var(--banner-top) + var(--banner-height) - 2 * var(--trim));z-index:1}
@@ -215,7 +209,6 @@ footer{border-top:2px solid #f686c2}
 .post-detail img,.posts img,.album img{border-color:#d3649f}
 .post-paper .post-text{padding-right:24px;color:white}
 .post-paper button{background:#521539;color:#ffbdda;border-color:#c85193;border-radius:0}
-.post-paper button:enabled:hover{background:#9e2460}
 .post-paper .post-scroll{background:linear-gradient(#944172,#944172) center/4px 100% no-repeat}
 .post-scroll::-webkit-slider-thumb{background:#ff8dc7}
 .post-scroll::-moz-range-thumb{background:#ff8dc7}
@@ -266,20 +259,41 @@ article a.bevel{color:var(--key-text)}
  #dialog .album{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* Stepped neon selection. Keep the button's hit area and its text in place. */
-.chapters .chapter{position:relative;padding-inline:18px;isolation:isolate}
-.chapter:is(:hover,:focus-visible,:active){
- color:white;outline:none;background:transparent;border-color:transparent;
- filter:drop-shadow(0 0 2px #ff098c) drop-shadow(0 0 5px #ff0a8d99)
-}
-.chapter:is(:hover,:focus-visible,:active)::before{
- content:"";position:absolute;inset:1px -2px;z-index:-1;pointer-events:none;
- border:10px solid transparent;border-image:url(nocturne/neon.svg) 12 fill / 12px stretch;
-}
-.chapter:is(:hover,:focus-visible,:active)::after{
- content:"";position:absolute;inset:0 -11px;pointer-events:none;
- background:url(nocturne/diamond.svg) left center / 19px 21px no-repeat,
-            url(nocturne/diamond.svg) right center / 19px 21px no-repeat
+/* Share the Story selection frame without changing the size of a control. */
+.chapters .chapter{position:relative;padding-inline:18px;--rim:12px;--inset:1px -2px;--gem:19px 21px;--overhang:11px}
+:is(.chapter,.bevel,.pager button,.mini,.post-paper button,.posts button,.album .print,#start,#popover button):not(:disabled):is(:hover,:focus-visible,:active),
+#start[aria-expanded=true],
+nav .shortcut:is(:hover,:focus-visible,:active) span{
+ isolation:isolate;clip-path:none;outline:none;color:white;
+ background:transparent;border-color:transparent;border-image:none;box-shadow:none;
+ &:not(.post-paper button){position:relative}
+ /* The paging arrows already use ::before, and the selected portrait uses ::after. */
+ &:not(.turn,.pager button)::before,
+ &:is(.turn,.pager button)::after{
+  content:"";position:absolute;inset:var(--inset,-1px);z-index:-1;pointer-events:none;
+  border:solid transparent 0;border-image:url(nocturne/neon.svg) 12 fill / var(--rim,10px) stretch;
+  filter:drop-shadow(0 0 2px #ff098c) drop-shadow(0 0 5px #ff0a8d99)
+ }
+ &:not(.turn,.pager button,.post-paper button,.prompt-row .clip,.mini)::after{
+  content:"";position:absolute;inset:0 calc(-1 * var(--overhang,6px));pointer-events:none;
+  background:url(nocturne/diamond.svg) left center / var(--gem,12px 14px) no-repeat,
+             url(nocturne/diamond.svg) right center / var(--gem,12px 14px) no-repeat;
+  filter:drop-shadow(0 0 2px #ff098c)
+ }
 }
 .chapter:is(:hover,:focus-visible,:active) span{color:#fff2fa}
 .chapter:is(:hover,:focus-visible,:active) i{border-color:white}
+nav .shortcut:is(:hover,:focus-visible,:active){outline:none}
+nav .shortcut span{--inset:-2px -5px;--overhang:10px;--rim:8px;--gem:10px 12px}
+#popover button{--inset:2px 1px;--rim:12px;--gem:15px 17px}
+#start{--inset:2px 1px;--gem:10px 12px;--overhang:3px}
+.posts button,.album .print{--rim:12px;--gem:14px 16px;--overhang:7px}
+.pager button,.turn,.prompt-row .clip,.mini{--rim:8px}
+.post-paper button{--rim:6px}
+@media(orientation:landscape) and (min-width:461px) and (max-width:720px){
+ nav .shortcut span{font-size:clamp(8px,1.5cqw,10px)}
+}
+@media(max-width:720px),(max-height:540px){
+ nav .shortcut span{--rim:6px;--inset:-2px -3px;--overhang:7px;--gem:8px 10px}
+ .post-actions button,.posts button,.album .print{--rim:8px;--gem:9px 11px;--overhang:5px}
+}
