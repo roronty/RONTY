@@ -1,10 +1,10 @@
 import {soundPanel} from './sound.js?v=2'
 import {hosted,publicContent} from './github.js'
 import {editArchive} from './admin.js?v=6'
-import {setupCharacter} from './character.js'
+import {setupCharacter} from './character.js?v=2'
 import {library} from './library.js?v=9'
 
-import {music} from './music.js?v=8'
+import {music} from './music.js?v=9'
 const $=s=>document.querySelector(s), art=k=>'art/'+k+'.webp',img=(p,alt='')=>'<img alt="'+esc(alt)+'" src="'+esc(p)+'">',esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const labels=['Home','Profile','Characters','Prompts','Story','Gallery']
 const desktop=$('#desktop'), pop=$('#popover'),dlg=$('dialog'),area=$('article'),tasks=$('#tasks')

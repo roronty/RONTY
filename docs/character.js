@@ -63,7 +63,7 @@ export function setupCharacter({people,button,source,closePop,attach,copy,toast}
    block.tabIndex=0
    const icon=document.createElement('img'),label=document.createElement('span')
    icon.alt=''
-   icon.src='nocturne/'+({look:'locks',dress:'dress',etc:'ribbon'})[key]+'.png'
+   icon.src='nocturne/'+({look:'face',dress:'dress',etc:'ribbon'})[key]+'.png'
    label.className='item-name'
    label.textContent=({look:'Appearance',dress:'Outfit',etc:'Other'})[key]
    row.append(icon,label,block)

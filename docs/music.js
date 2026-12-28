@@ -47,7 +47,7 @@ export function music(win,toast){
   clearInterval(timer)
   playing=active
   win.classList.toggle('playing',active)
-  play.innerHTML=active?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>':playIcon
+  play.innerHTML=active?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h6v18H4zM14 3h6v18h-6z"/></svg>':playIcon
   play.ariaLabel=active?'Pause':'Play'
   if(active){
    pending=false
@@ -75,7 +75,6 @@ export function music(win,toast){
   if(video?.video_id===tracks[at]&&video.title)title(video.title)
  }
  function favorite(value){
-  $('#like').textContent=value?'♥':'♡'
   $('#like').setAttribute('aria-pressed',value)
  }
  const on=id=>$(id).getAttribute('aria-pressed')==='true'
