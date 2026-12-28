@@ -60,7 +60,7 @@ export function library({promptDetail,dlg,area,show,button,src,esc,img,getData})
   reset()
   const entries=getData().stories,groups=byWorld(entries)
   show('Story',`<section class="story-index">
-   <div class="index-cover"><img src="nocturne/story.png" alt=""><h2>${groups.has('')?'Story':'Contents'}</h2><img src="nocturne/divider.png" alt=""></div>
+   <div class="index-cover"><img src="nocturne/story.png?v=3" alt=""><h2>${groups.has('')?'Story':'Contents'}</h2><img src="nocturne/divider.png" alt=""></div>
    <div class="chapters"></div>
   </section>`)
   const list=area.querySelector('.chapters')
@@ -82,7 +82,7 @@ export function library({promptDetail,dlg,area,show,button,src,esc,img,getData})
   show(entry.world?'Story / '+entry.world:'Story',`<section class="storybook">
    <div class="frontispiece"><img alt=""></div>
    <img class="bookmark" src="nocturne/bookmark.png" alt="">
-   <img class="bottle" src="nocturne/ink.png" alt=""><img class="inkpot" src="nocturne/quill.png" alt="">
+   <img class="bottle" src="nocturne/ink.png?v=3" alt=""><img class="inkpot" src="nocturne/quill.png?v=3" alt="">
    <div class="manuscript" lang="ko" tabindex="0">
     <h2>${esc(entry.title)}</h2>
     <p dir="auto">${esc(entry.text)}</p>

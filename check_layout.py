@@ -50,6 +50,13 @@ with sync_playwright() as pw:
   p.click('nav [title=Characters]')
   assert p.locator('#roster .mini').count()==10
   assert p.locator('#character .room').evaluate('e=>e.scrollWidth<=e.clientWidth+1'),(x,y)
+  assert not p.locator('#character :is(.ornament,[src*="rose.png"],[src*="skull.png"])').count()
+  jewel=p.locator('#character .copy-bar + .books .brooch[src$="wings.png"]')
+  jewel.scroll_into_view_if_needed()
+  assert jewel.evaluate("""e=>{
+   const b=e.getBoundingClientRect(),r=e.closest('.room').getBoundingClientRect()
+   return e.naturalWidth>0 && b.height>0 && b.top>=r.top-1 && b.bottom<=r.bottom+1
+  }"""),(x,y)
   p.click('#character .ctrl')
  print(len(sizes),'viewport and grid checks passed')
  p.set_viewport_size(dict(width=1440,height=920))
@@ -93,6 +100,17 @@ with sync_playwright() as pw:
  p.locator('.posts button').first.click()
  p.locator('.post-actions button').first.click()
  assert p.evaluate('window.copied')==data['posts'][0]['prompt']
+ p.click('dialog .ctrl')
+ p.click('nav [title=Story]')
+ chapter=p.locator('.chapter').first
+ frame="""e=>getComputedStyle(e,'::before').borderImageSource.includes('neon.svg') &&
+             getComputedStyle(e,'::after').backgroundImage.includes('diamond.svg')"""
+ chapter.hover()
+ assert chapter.evaluate(frame)
+ p.mouse.move(1,1)
+ p.keyboard.press('Tab')
+ chapter.focus()
+ assert chapter.evaluate(frame)
  p.click('dialog .ctrl')
  assert not errors,errors
  print('PC frame, independent layers, drag, character copy, gallery paging/return and prompt copy OK')

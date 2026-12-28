@@ -5,9 +5,9 @@
  font-family:Pixel,Gowun,sans-serif;display:flex;overflow:hidden
 }
 #dialog:has(.story-index,.album,.enlarged) header strong:before{
- content:"";width:30px;height:26px;background:url(nocturne/story.png) center/contain no-repeat
+ content:"";width:30px;height:26px;background:url(nocturne/story.png?v=3) center/contain no-repeat
 }
-#dialog:has(.album,.enlarged) header strong:before{background-image:url(nocturne/gallery.png)}
+#dialog:has(.album,.enlarged) header strong:before{background-image:url(nocturne/gallery.png?v=3)}
 article:has(.story-index,.album,.enlarged){
  padding:0;scrollbar-width:thin;scrollbar-color:#b59cca #f5edf9;background-color:#fbf5fb;
  background-image:linear-gradient(#dec6e65c 1px,transparent 1px),linear-gradient(90deg,#dec6e65c 1px,transparent 1px);

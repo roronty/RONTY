@@ -1,7 +1,7 @@
 import {hosted,publicContent} from './github.js'
 import {editArchive} from './admin.js?v=6'
 import {setupCharacter} from './character.js'
-import {library} from './library.js?v=8'
+import {library} from './library.js?v=9'
 
 import {music} from './music.js?v=7'
 const $=s=>document.querySelector(s), art=k=>'art/'+k+'.webp',img=(p,alt='')=>'<img alt="'+esc(alt)+'" src="'+esc(p)+'">',esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -162,22 +162,22 @@ function profile(){
     <p dir="auto">${esc(data.bio)}</p>
    </div>
    <img class="pearl-bow" src="nocturne/ribbon.png" alt="">
-   <img class="post" src="nocturne/letter.png" alt="">
+   <img class="post" src="nocturne/letter.png?v=3" alt="">
    <img class="tea" src="nocturne/tea.png" alt="">
  </section>`)
 }
 const {story,gallery,prompts,reset:resetLibrary}=library({promptDetail,dlg,area,show,button,src,esc,img,getData:()=>data})
 const actions=[home,profile,()=>person.open(),()=>prompts(),story,()=>gallery()]
 const person=setupCharacter({people:()=>data.people,button,source:src,closePop,attach,copy,toast})
-labels.forEach((t,i)=>button(t,actions[i],$('nav'),'shortcut',img('nocturne/'+t.toLowerCase()+'.png')+'<span>'+t+'</span>'))
+labels.forEach((t,i)=>button(t,actions[i],$('nav'),'shortcut',img('nocturne/'+t.toLowerCase()+'.png?v=3')+'<span>'+t+'</span>'))
 $('#start').onclick=()=>{
  if(!popup('start'))return
  $('#start').setAttribute('aria-expanded','true')
- labels.forEach((t,i)=>button(t,actions[i],pop,'',img('nocturne/'+t.toLowerCase()+'.png')+t))
+ labels.forEach((t,i)=>button(t,actions[i],pop,'',img('nocturne/'+t.toLowerCase()+'.png?v=3')+t))
  button('Music Player',()=>{reset(player);closePop()},pop,'','♫　Music Player')
  button('Admin',manage,pop,'','⚙　Admin')
 }
-;['folder','star','story','letter','music'].forEach((k,i)=>button(['Characters','Gallery','Story','Profile','Music Player'][i], [actions[2],()=>gallery(),story,profile,()=>{closePop();reset(player)}][i],$('#launch'),'',img('nocturne/'+k+'.png')))
+;['folder','star','story','letter','music'].forEach((k,i)=>button(['Characters','Gallery','Story','Profile','Music Player'][i], [actions[2],()=>gallery(),story,profile,()=>{closePop();reset(player)}][i],$('#launch'),'',img('nocturne/'+k+'.png?v=3')))
 $('#sound').innerHTML='<svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path d="M15 8q4 4 0 8M18 4q7 8 0 16" style="fill:none;stroke:currentColor;stroke-width:2"/></svg>'
 $('#network').innerHTML='<svg viewBox="0 0 24 24"><path d="M1 8Q12-2 23 8l-2 2Q12 2 3 10zm4 4q7-7 14 0l-2 2q-5-5-10 0zm4 4q3-4 6 0l-3 4z"/></svg>'
 $('#sound').onclick=()=>{if(popup('volume',true)){
