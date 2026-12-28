@@ -1,5 +1,6 @@
 // Staccato pitch steps in Hz, with note lengths in milliseconds.
 const cues={
+ hover:[[1319,22],[1760,36]],
  click:[[659,26],[880,55]],
  menu:[[784,20],[1047,22],[1568,42]],
  open:[[784,36],[1047,42],[1319,88]],
@@ -28,7 +29,7 @@ export function soundPanel(music,pop){
     osc.type='square'
     osc.frequency.value=hz
     env.gain.setValueAtTime(0,t)
-    env.gain.linearRampToValueAtTime(.15,t+.003)
+    env.gain.linearRampToValueAtTime(name==='hover' ? .085 : .15,t+.003)
     env.gain.exponentialRampToValueAtTime(.012,end-.004)
     env.gain.linearRampToValueAtTime(0,end)
     osc.connect(env).connect(master)
@@ -37,6 +38,15 @@ export function soundPanel(music,pop){
    }
   }catch{/* Audio may be unavailable in a restricted browser. */}
  }
+
+ let lastHover=-Infinity
+ document.addEventListener('pointerover',e=>{
+  if(e.pointerType!=='mouse'||e.buttons)return
+  const item=e.target.closest('.album .print,.chapters .chapter,.posts button,#popover[data-mode=start] button')
+  if(!item||item.contains(e.relatedTarget)||e.timeStamp-lastHover<55)return
+  lastHover=e.timeStamp
+  play('hover')
+ })
 
  // Compare before and after the existing click handlers, including modal dialogs.
  const visible=()=>document.querySelectorAll('.floating:not([hidden]),dialog[open]').length

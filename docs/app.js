@@ -1,4 +1,4 @@
-import {soundPanel} from './sound.js'
+import {soundPanel} from './sound.js?v=2'
 import {hosted,publicContent} from './github.js'
 import {editArchive} from './admin.js?v=6'
 import {setupCharacter} from './character.js'

@@ -314,7 +314,57 @@ function trail(ctx){
  }
 }
 
+// Sample the transparent gaps around Luna only when the sprite size changes.
+function mascotStars(){
+ const panel=document.querySelector('#character')
+ const image=panel.querySelector('.mascot')
+ const canvas=panel.querySelector('.mascot-stars')
+ const ctx=canvas.getContext('2d')
+ let width=0,height=0,mask,next=0,last=0
+ const points=[]
+ return t=>{
+  if(reduced.matches||panel.hidden||!image.naturalWidth){
+   if(points.length)ctx.clearRect(0,0,width,height)
+   points.length=0
+   return
+  }
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(w<12||h<12)return
+  if(width!==w||height!==h||t<last){
+   width=w;height=h
+   fit(ctx,w,h)
+   const sample=document.createElement('canvas')
+   sample.width=w;sample.height=h
+   const c=sample.getContext('2d')
+   const scale=Math.min(w/image.naturalWidth,h/image.naturalHeight)
+   const iw=image.naturalWidth*scale,ih=image.naturalHeight*scale
+   c.drawImage(image,(w-iw)/2,(h-ih)/2,iw,ih)
+   mask=c.getImageData(0,0,w,h).data
+   points.length=0;next=t
+  }
+  last=t
+  ctx.clearRect(0,0,w,h)
+  if(t>=next){
+   next=t+random([.13,.28])
+   for(let i=0;i<45;i++){
+    const x=round(random([4,w-5])),y=round(random([4,h-5]))
+    if(mask[(y*w+x)*4+3]>12||points.some(p=>Math.hypot(x-p.x,y-p.y)<12))continue
+    points.push({x,y,start:t,life:random([.85,1.55]),size:random([5,10]),
+     color:pick(dust.colors.slice(0,4)),glow:random(dust.glow)})
+    break
+   }
+  }
+  for(let i=points.length-1;i>=0;i--){
+   const p=points[i],age=(t-p.start)/p.life
+   if(age>=1){points.splice(i,1);continue}
+   const light=Math.sin(Math.PI*age)
+   pixel(ctx,p,Math.max(2,p.size*light),light<.5?1:light<.85?2:5,light,dust.power)
+  }
+ }
+}
+
 function mount(){
+ const drawMascot=mascotStars()
  const outer=layer('outer',document.body,-1)
  const inner=layer('inner',wall,0)
  house.style.isolation='isolate'
@@ -358,6 +408,7 @@ function mount(){
   previous=now;t+=dt
   if(t-lastPaint>=1/g.fps){
    for(const paint of fields)paint(t)
+   drawMascot(t)
    lastPaint=t
   }
   if(!reduced.matches){drawDust(dt);id=requestAnimationFrame(tick)}
