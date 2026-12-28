@@ -1,8 +1,9 @@
 :root{
  --ink:#fff0fb;--edge:#c5589e;--paper:#1b0c20;--lav:#ed86c0;
  --blush:#ffb9dc;--hot:#ff398f;--line:#914678;--panel:#260f26;
- --glaze:linear-gradient(110deg,#79205e,#be307e 45%,#ed559b 65%,#ff8dc4 68%,#ef59a4 73%,#a62370);
- --key:#311029;--key-text:#ffe1f2;
+ --glaze:url(nocturne/glaze-medium.png);
+ --title-trim:url(nocturne/title-wide.png);
+ --task-trim:url(nocturne/glaze-wide.png);
  --shade:0 0 0 1px #100816,3px 4px #070511a8,0 4px 16px #13071670;
  color-scheme:dark
 }
@@ -14,8 +15,17 @@
  box-shadow:inset 0 0 0 1px #311126,inset 0 0 0 2px #a33776,var(--shade)
 }
 #house{background:#270d23;box-shadow:0 0 0 2px #08050c,inset 0 0 0 2px #833461,0 0 22px #df31843d}
-.house-title,header,footer{color:#fff5fc;text-shadow:1px 2px #601b4b;background:var(--glaze);border:1px solid #280f2a;box-shadow:inset 0 1px #ffeafa,inset 0 -2px #8f286b}
-.house-title{background:linear-gradient(90deg,#441334,#ac296d 32%,#cb3380,#ac296d 68%,#441334)}
+.house-title,header,.floating header,footer{color:#fff5fc;text-shadow:1px 2px #601b4b;background:#be307e var(--glaze) 0 0 / 100% 16px repeat-y;image-rendering:pixelated;border:1px solid #280f2a;box-shadow:inset 0 1px #ffeafa,inset 0 -2px #8f286b}
+.house-title{background-color:#ac296d;background-image:var(--title-trim)}
+footer{background-image:var(--task-trim)}
+#tray button{filter:drop-shadow(1px 1px #601b4b)}
+.floating:not(#character) header{--glaze:url(nocturne/glaze-small.png)}
+@media(max-width:900px){
+ :root{--task-trim:url(nocturne/glaze-medium.png);--title-trim:url(nocturne/title-medium.png)}
+}
+@media(max-width:540px){
+ :root{--task-trim:url(nocturne/glaze-small.png);--title-trim:url(nocturne/title-small.png);--glaze:var(--task-trim)}
+}
 .house-title:before,.house-title:after{background:repeating-linear-gradient(#ffb9dc80 0 1px,#6b1d5366 1px 2px,transparent 2px 4px)}
 .house-title img{height:69%}
 #surface{border-color:#ad497c}
@@ -103,7 +113,6 @@ footer{border-top:2px solid #f686c2}
  .wall .moon{--y:15}
 }
 .win.floating{border-color:#f68ac4;box-shadow:inset 1px 1px #ffd3eb,inset -2px -2px #85385e,var(--shade)}
-.floating header{background:var(--glaze)}
 
 @media(orientation:portrait),(max-width:460px){
  .wall .bloom6,.wall .bloom7{top:auto;bottom:1%}
