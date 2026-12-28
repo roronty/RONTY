@@ -1,7 +1,7 @@
 const fields=[['look','appearance'],['dress','outfit'],['etc','other']]
 const sheets='<svg aria-hidden="true" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 1h10v3H9V3H3v6h1v2H1zM5 5h10v10H5zm2 2v6h6V7z"/></svg>'
 const tick='<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 8h2v2h2v2h2v-2h2V8h2V6h2V4h2v4h-2v2h-2v2H9v2H5v-1H3v-2H1z"/></svg>'
-export function setupCharacter({people,button,source,closePop,attach,copy,toast}){
+export function setupCharacter({pageSound,people,button,source,closePop,attach,copy,toast}){
  const panel=document.querySelector('#character')
  const $=s=>panel.querySelector(s)
  const roster=$('#roster'), back=$('.pager button'), forward=$('.pager button:last-child')
@@ -26,8 +26,8 @@ export function setupCharacter({people,button,source,closePop,attach,copy,toast}
   $('.pager output').textContent=String(page+1).padStart(2,'0')+' / '+String(total).padStart(2,'0')
   back.disabled=!page;forward.disabled=page===total-1
  }
- back.onclick=()=>{page--;list()}
- forward.onclick=()=>{page++;list()}
+ back.onclick=()=>{page--;pageSound();list()}
+ forward.onclick=()=>{page++;pageSound();list()}
  function copyButton(parent,label,text,all=false){
   const caption=all?'Copy all':''
   let timer

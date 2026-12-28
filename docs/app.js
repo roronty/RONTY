@@ -1,8 +1,8 @@
-import {soundPanel} from './sound.js?v=2'
+import {soundPanel} from './sound.js?v=3'
 import {hosted,publicContent} from './github.js'
 import {editArchive} from './admin.js?v=6'
-import {setupCharacter} from './character.js?v=2'
-import {library} from './library.js?v=9'
+import {setupCharacter} from './character.js?v=3'
+import {library} from './library.js?v=10'
 
 import {music} from './music.js?v=9'
 const $=s=>document.querySelector(s), art=k=>'art/'+k+'.webp',img=(p,alt='')=>'<img alt="'+esc(alt)+'" src="'+esc(p)+'">',esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -167,9 +167,10 @@ function profile(){
    <img class="tea" src="nocturne/tea.png" alt="">
  </section>`)
 }
-const {story,gallery,prompts,reset:resetLibrary}=library({promptDetail,dlg,area,show,button,src,esc,img,getData:()=>data})
+const {showVolume,pageSound}=soundPanel(audio,pop)
+const {story,gallery,prompts,reset:resetLibrary}=library({pageSound,promptDetail,dlg,area,show,button,src,esc,img,getData:()=>data})
 const actions=[home,profile,()=>person.open(),()=>prompts(),story,()=>gallery()]
-const person=setupCharacter({people:()=>data.people,button,source:src,closePop,attach,copy,toast})
+const person=setupCharacter({pageSound,people:()=>data.people,button,source:src,closePop,attach,copy,toast})
 labels.forEach((t,i)=>button(t,actions[i],$('nav'),'shortcut',img('nocturne/'+t.toLowerCase()+'.png?v=3')+'<span>'+t+'</span>'))
 $('#start').onclick=()=>{
  if(!popup('start'))return
@@ -181,7 +182,6 @@ $('#start').onclick=()=>{
 ;['folder','star','story','letter','music'].forEach((k,i)=>button(['Characters','Gallery','Story','Profile','Music Player'][i], [actions[2],()=>gallery(),story,profile,()=>{closePop();reset(player)}][i],$('#launch'),'',img('nocturne/'+k+'.png?v=3')))
 $('#sound').innerHTML='<svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path d="M15 8q4 4 0 8M18 4q7 8 0 16" style="fill:none;stroke:currentColor;stroke-width:2"/></svg>'
 $('#network').innerHTML='<svg viewBox="0 0 24 24"><path d="M1 8Q12-2 23 8l-2 2Q12 2 3 10zm4 4q7-7 14 0l-2 2q-5-5-10 0zm4 4q3-4 6 0l-3 4z"/></svg>'
-const showVolume=soundPanel(audio,pop)
 $('#sound').onclick=()=>{if(popup('volume',true))showVolume()}
 $('#network').onclick=()=>{closePop();toast(navigator.onLine?'Connected':'Offline')}
 $('#date').onclick=()=>{if(popup('date',true))pop.textContent=new Date().toLocaleString('en-US',{dateStyle:'full',timeStyle:'short'})}

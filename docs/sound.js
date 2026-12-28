@@ -42,7 +42,7 @@ export function soundPanel(music,pop){
  let lastHover=-Infinity
  document.addEventListener('pointerover',e=>{
   if(e.pointerType!=='mouse'||e.buttons)return
-  const item=e.target.closest('.album .print,.chapters .chapter,.posts button,#popover[data-mode=start] button')
+  const item=e.target.closest('#roster .mini,.album .print,.chapters .chapter,.posts button,#popover[data-mode=start] button')
   if(!item||item.contains(e.relatedTarget)||e.timeStamp-lastHover<55)return
   lastHover=e.timeStamp
   play('hover')
@@ -54,7 +54,7 @@ export function soundPanel(music,pop){
  document.addEventListener('pointerdown',e=>{press=e},true)
  document.addEventListener('click',()=>{before=visible()},true)
  window.addEventListener('click',e=>{
-  if(!e.isTrusted||e.target.closest('input,button:disabled,#popover[data-mode=volume]'))return
+  if(!e.isTrusted||e.target.closest('.pager button,.turns .turn,input,button:disabled,#popover[data-mode=volume]'))return
   if(e.detail&&press&&Math.hypot(e.clientX-press.clientX,e.clientY-press.clientY)>6)return
   const menu=e.target.closest('nav button,#start,#launch button,#popover[data-mode=start] button')
   const change=visible()-before
@@ -103,5 +103,9 @@ export function soundPanel(music,pop){
   render()
   return box
  }
- return ()=>pop.replaceChildren(row('Music'),row('Effect'))
+ // Page sounds are triggered by navigation itself, before the button becomes disabled.
+ return {
+  showVolume:()=>pop.replaceChildren(row('Music'),row('Effect')),
+  pageSound:()=>play('click')
+ }
 }

@@ -17,7 +17,7 @@ export function pageMetrics(width,scrollWidth,gap=24){
  return {step,count:Math.max(1,Math.round((scrollWidth+gap)/step))}
 }
 
-export function library({promptDetail,dlg,area,show,button,src,esc,img,getData}){
+export function library({pageSound,promptDetail,dlg,area,show,button,src,esc,img,getData}){
  let dispose=()=>{}
  function reset(){dispose();dispose=()=>{}}
  dlg.addEventListener('close',reset)
@@ -97,6 +97,7 @@ export function library({promptDetail,dlg,area,show,button,src,esc,img,getData})
   const update=pager(book,delta=>{
    if(page+delta<0||page+delta>=count)return
    page+=delta
+   pageSound()
    paint()
    if(book.getBoundingClientRect().top<area.getBoundingClientRect().top){
     area.scrollTop=Math.max(0,paper.getBoundingClientRect().top-area.getBoundingClientRect().top+area.scrollTop-14)
@@ -137,7 +138,7 @@ export function library({promptDetail,dlg,area,show,button,src,esc,img,getData})
    update(page,pages);area.scrollTop=0
   }
   const update=pages===1?()=>{}:pager(grid,delta=>{
-   if(page+delta>=0&&page+delta<pages){page+=delta;paint()}
+   if(page+delta>=0&&page+delta<pages){page+=delta;pageSound();paint()}
   })
   paint()
  }
@@ -148,7 +149,7 @@ export function library({promptDetail,dlg,area,show,button,src,esc,img,getData})
   show('Gallery','<figure class="enlarged"><img alt=""><figcaption></figcaption></figure>')
   const figure=area.querySelector('.enlarged')
   const update=pager(figure,delta=>{
-   if(i+delta>=0&&i+delta<images.length){i+=delta;paint()}
+   if(i+delta>=0&&i+delta<images.length){i+=delta;pageSound();paint()}
   },{label:'Gallery',open:()=>gallery(Math.floor(i/perPage))})
   function paint(){
    const item=images[i],photo=figure.querySelector('img')
